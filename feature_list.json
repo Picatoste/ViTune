@@ -1,0 +1,77 @@
+{
+  "project": "vitune-smart-mix",
+  "features": [
+    {
+      "id": 0,
+      "name": "recon",
+      "title": "Reconocimiento del código (solo lectura)",
+      "kind": "research",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 1,
+      "name": "ci_signed_build",
+      "title": "Build propio firmado con GitHub Actions",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 2,
+      "name": "playback_signals",
+      "title": "Registro fiable de reproducciones",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 3,
+      "name": "mix_scoring",
+      "title": "Puntuación y generación del mix",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 4,
+      "name": "discovery",
+      "title": "Descubrimiento de canciones nuevas",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 5,
+      "name": "profiles",
+      "title": "Perfiles ME y GUEST",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 6,
+      "name": "smart_precache",
+      "title": "Precarga inteligente",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 7,
+      "name": "android_auto",
+      "title": "Smart Mix en Android Auto",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    },
+    {
+      "id": 8,
+      "name": "settings_debug",
+      "title": "Ajustes y pantalla de depuración",
+      "kind": "feature",
+      "status": "draft",
+      "acceptance": []
+    }
+  ]
+}

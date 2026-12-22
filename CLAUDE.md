@@ -1,9 +1,17 @@
 # CLAUDE.md
 
 ## Descripción del proyecto
-ViTune es una aplicación nativa de Android (fork de ViMusic) para streaming de música sin anuncios desde YouTube Music y reproducción local. Está desarrollada en Kotlin con interfaz declarativa en Jetpack Compose, Material You, reproducción en segundo plano y caché de canciones para uso offline.
+ViTune es una aplicación nativa de Android (fork de ViMusic) para streaming de música sin anuncios desde YouTube Music y reproducción local. Está desarrollada en Kotlin con interfaz declarativa en Jetpack Compose, Material You, reproducción en segundo plano, Android Auto y caché de canciones para uso offline.
 
 Este repo es un fork personal (`origin` = Picatoste/ViTune) del original (`upstream` = bartoostveen/ViTune, rama `master`). Licencia GPL-3.0: cualquier versión publicada debe seguir siendo GPL-3.0 con el código abierto.
+
+## Cómo se trabaja aquí
+El desarrollo sigue specs: la sesión principal actúa como líder según `.claude/agents/leader.md`. Lee ese archivo antes de cualquier cambio en el código de la aplicación. `AGENTS.md` es el mapa del resto.
+
+- No edites código de la aplicación ni tests directamente: lanza `spec_author`, `implementer` y `reviewer`.
+- El usuario aprueba el spec antes de programar y el resultado antes de cerrar. Su silencio no es un OK.
+- Las preguntas, la documentación y la configuración no necesitan spec. Tampoco un arreglo pequeño, si el usuario pide hacerlo directamente.
+- Explica en español. Código, nombres, comentarios y commits en inglés.
 
 ## Arquitectura y módulos
 Proyecto multimódulo con Gradle Kotlin DSL (`build.gradle.kts` / `settings.gradle.kts`), Version Catalog (`gradle/libs.versions.toml`) y Nix Flakes (`flake.nix`) para entornos reproducibles. Paquete raíz: `app.vitune.android`. `minSdk` 24, `targetSdk` 37.
@@ -19,6 +27,10 @@ Compilar y comprobar (necesita JDK y Android SDK, o el entorno Nix del flake):
 - **APK de depuración:** `./gradlew assembleDebug`
 - **Análisis estático:** `./gradlew detekt` (configuración en `detekt.yml`)
 - **Limpiar:** `./gradlew clean`
+- **Comprobar el entorno y el harness:** `./init.sh`
+- **Comprobación completa:** `./init.sh --full` (detekt, tests y APK de depuración)
+
+`gradlew` falla ahora mismo con "no main manifest attribute": el `gradle-wrapper.jar` del repo es anterior al script. Hasta que upstream lo arregle, sustituye `./gradlew` por `java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain`. `init.sh` ya lo hace.
 
 Comprobaciones de CI (Forgejo, `.forgejo/workflows/check.yml`): `nix fmt -L --accept-flake-config -- --ci` y `nix flake check --accept-flake-config`.
 
